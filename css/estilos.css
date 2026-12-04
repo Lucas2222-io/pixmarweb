@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap'); /* carga las dos tipografías desde Google Fonts */
-
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
 /* =========================================================
    PIXMAR · Diseño agencia de marketing
    Cada propiedad tiene un comentario al lado explicando qué hace
@@ -20,7 +20,7 @@
     --degradado: linear-gradient(120deg, var(--azul) 0%, var(--violeta) 55%, var(--rosa) 100%); /* degradé azul → violeta → rosa para botones */
     --degradado-calido: linear-gradient(100deg, var(--rosa), var(--durazno)); /* degradé rosa → durazno para el texto destacado */
 
-    --fuente-titulo: 'Bricolage Grotesque', 'Figtree', sans-serif; /* tipografía de títulos, con alternativas si no carga */
+    --fuente-titulo: 'Fjalla One', 'Figtree', sans-serif; /* tipografía de títulos, con alternativas si no carga */
     --fuente-texto: 'Figtree', system-ui, sans-serif; /* tipografía de textos, con alternativas si no carga */
 }
 
