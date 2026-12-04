@@ -1,0 +1,960 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap'); /* carga las dos tipografías desde Google Fonts */
+
+/* =========================================================
+   PIXMAR · Diseño agencia de marketing
+   Cada propiedad tiene un comentario al lado explicando qué hace
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root { /* :root = la página entera; acá se guardan valores reutilizables */
+    --fondo: #070b1f; /* color de fondo general (azul muy oscuro) */
+    --tinta-header: 14, 20, 52; /* color del header en RGB, para poder usarle transparencia */
+    --azul: #3d63ff; /* azul eléctrico de la marca */
+    --violeta: #8a5cf6; /* violeta, segundo color del degradé */
+    --rosa: #ff7eb6; /* rosa, tercer color del degradé */
+    --durazno: #ffb48a; /* durazno, se usa en el texto destacado */
+    --celeste: #5ec8ff; /* celeste, se usa en el borde de foco del teclado */
+    --texto: #f3f5ff; /* color principal del texto (blanco azulado) */
+    --texto-suave: rgba(226, 231, 255, .76); /* texto secundario, un poco transparente */
+
+    --degradado: linear-gradient(120deg, var(--azul) 0%, var(--violeta) 55%, var(--rosa) 100%); /* degradé azul → violeta → rosa para botones */
+    --degradado-calido: linear-gradient(100deg, var(--rosa), var(--durazno)); /* degradé rosa → durazno para el texto destacado */
+
+    --fuente-titulo: 'Bricolage Grotesque', 'Figtree', sans-serif; /* tipografía de títulos, con alternativas si no carga */
+    --fuente-texto: 'Figtree', system-ui, sans-serif; /* tipografía de textos, con alternativas si no carga */
+}
+
+/* ---------- Reset y base ---------- */
+* { /* afecta a todos los elementos */
+    margin: 0; /* quita los márgenes que trae el navegador por defecto */
+    padding: 0; /* quita los rellenos por defecto */
+    box-sizing: border-box; /* el ancho incluye relleno y borde, así los tamaños no se descuadran */
+}
+
+html {
+    scroll-behavior: smooth; /* al tocar un enlace del menú la página se desliza suave en vez de saltar */
+    -webkit-text-size-adjust: 100%; /* evita que Safari del celular agrande el texto solo */
+    text-size-adjust: 100%; /* lo mismo para otros navegadores */
+}
+
+body {
+    font-family: var(--fuente-texto); /* tipografía general de la página */
+    background-color: var(--fondo); /* fondo oscuro de toda la página */
+    color: var(--texto); /* color de texto por defecto */
+    -webkit-font-smoothing: antialiased; /* suaviza las letras en Mac y iPhone */
+    overflow-x: hidden; /* evita que aparezca scroll horizontal */
+}
+
+img,
+svg,
+video {
+    max-width: 100%; /* ninguna imagen o video se pasa del ancho de su contenedor */
+}
+
+::selection { /* lo que se ve cuando el usuario selecciona texto */
+    background: var(--violeta); /* fondo violeta al seleccionar */
+    color: #fff; /* texto blanco al seleccionar */
+}
+
+/* ---------- Header (vidrio) ---------- */
+header {
+    position: fixed; /* el header queda fijo arriba mientras se hace scroll */
+    top: 18px; /* separación con el borde superior de la pantalla */
+    left: 50%; /* lo ubica en la mitad de la pantalla... */
+    transform: translateX(-50%); /* ...y lo corre la mitad de su ancho para quedar centrado */
+    width: calc(100% - 40px); /* ancho total menos 20px de margen a cada lado */
+    max-width: 1200px; /* en pantallas grandes no pasa de 1200px */
+    padding: 0 10px 0 26px; /* relleno interno: 0 arriba, 10px derecha, 0 abajo, 26px izquierda */
+    background-color: rgba(var(--tinta-header), .55); /* fondo azul oscuro semitransparente */
+    backdrop-filter: blur(18px) saturate(160%); /* desenfoca y satura lo que hay detrás (efecto vidrio) */
+    -webkit-backdrop-filter: blur(18px) saturate(160%); /* mismo efecto para Safari */
+    border: 1px solid rgba(255, 255, 255, .14); /* borde finito casi transparente */
+    border-radius: 60px; /* bordes muy redondeados (forma de pastilla) */
+    display: flex; /* ordena logo y menú en una fila */
+    justify-content: space-between; /* logo a la izquierda, menú a la derecha */
+    align-items: center; /* centra todo verticalmente */
+    gap: 12px; /* espacio mínimo entre el logo y el menú */
+    z-index: 100; /* lo pone por encima del resto del contenido */
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, .35), /* sombra grande y suave debajo del header */
+        inset 0 1px 0 rgba(255, 255, 255, .1); /* línea de luz en el borde de arriba, por dentro */
+    transition: top .3s ease, background-color .3s ease, box-shadow .3s ease; /* los cambios al hacer scroll son animados */
+}
+
+header img { /* el logo */
+    height: 46px; /* alto del logo */
+    width: auto; /* el ancho se calcula solo para no deformarlo */
+    margin: 8px 0; /* espacio arriba y abajo del logo */
+    flex-shrink: 0; /* evita que el logo se achique si falta lugar */
+    transition: height .3s ease; /* el cambio de tamaño del logo es animado */
+}
+
+/* ---------- Navegación (solo la del header) ---------- */
+header nav {
+    display: flex; /* pone los enlaces en fila */
+    justify-content: flex-end; /* los alinea a la derecha */
+    align-items: center; /* los centra verticalmente */
+    gap: 2px; /* espacio entre enlaces */
+    min-width: 0; /* permite que el menú se achique si no entra */
+}
+
+header nav a { /* cada enlace del menú */
+    font-family: var(--fuente-texto); /* tipografía del menú */
+    font-size: 14.5px; /* tamaño de letra */
+    font-weight: 500; /* grosor medio */
+    text-decoration: none; /* quita el subrayado */
+    color: var(--texto-suave); /* color de texto suave */
+    padding: 10px 16px; /* relleno: 10px arriba/abajo, 16px a los lados */
+    border-radius: 40px; /* esquinas redondeadas (se nota al pasar el mouse) */
+    white-space: nowrap; /* evita que el texto se parta en dos líneas */
+    outline: none; /* quita el borde de foco por defecto (se reemplaza más abajo) */
+    -webkit-tap-highlight-color: transparent; /* quita el destello gris al tocar en el celular */
+    transition: color .2s ease, background-color .2s ease; /* el cambio de color es animado */
+}
+
+/* El último enlace funciona como llamado a la acción (Contacto) */
+header nav a:last-child {
+    margin-left: 8px; /* lo separa de los demás enlaces */
+    padding: 11px 22px; /* un poco más grande que el resto */
+    font-weight: 600; /* letra más gruesa */
+    color: #fff; /* texto blanco */
+    background: var(--degradado); /* fondo con el degradé azul → rosa */
+    box-shadow: 0 6px 22px rgba(138, 92, 246, .45); /* brillo violeta debajo */
+}
+
+@media (hover: hover) { /* solo en dispositivos con mouse (no en celulares) */
+    header nav a:hover { /* al pasar el mouse por un enlace */
+        color: #fff; /* el texto se pone blanco */
+        background-color: rgba(255, 255, 255, .09); /* aparece un fondo clarito */
+    }
+
+    header nav a:last-child:hover { /* al pasar el mouse por el botón del menú */
+        background: var(--degradado); /* mantiene el degradé */
+        filter: brightness(1.12); /* se ilumina un poco */
+    }
+}
+
+header nav a:focus-visible { /* cuando se navega con el teclado (tecla Tab) */
+    color: #fff; /* texto blanco */
+    outline: 2px solid var(--celeste); /* borde celeste para ver dónde está el foco */
+    outline-offset: 2px; /* separa el borde del enlace */
+}
+
+/* ---------- Portada ---------- */
+#Inicio { /* la sección principal (portada) */
+    position: relative; /* permite ubicar elementos internos (como el grano) respecto a ella */
+    overflow: hidden; /* recorta lo que se salga de la portada */
+    min-height: 100vh; /* ocupa como mínimo toda la altura de la pantalla */
+    min-height: 100svh; /* igual, pero en celular descuenta las barras del navegador */
+    display: flex; /* permite centrar el contenido verticalmente */
+    align-items: center; /* centra el contenido en el alto de la portada */
+    padding: 140px 24px 90px; /* relleno: 140px arriba (deja lugar al header), 24px lados, 90px abajo */
+    scroll-margin-top: 120px; /* al ir a esta sección desde el menú, frena 120px antes */
+
+    background:
+        linear-gradient(to bottom, transparent 78%, var(--fondo) 100%), /* el borde inferior se funde con el fondo de la página */
+        radial-gradient(55% 50% at 88% 18%, rgba(138, 92, 246, .55), transparent 70%), /* mancha de luz violeta arriba a la derecha */
+        radial-gradient(50% 55% at 8% 12%, rgba(61, 99, 255, .6), transparent 70%), /* mancha de luz azul arriba a la izquierda */
+        radial-gradient(60% 45% at 72% 105%, rgba(255, 126, 182, .38), transparent 70%), /* mancha de luz rosa abajo */
+        linear-gradient(rgba(7, 11, 31, .84), rgba(7, 11, 31, .72)), /* velo oscuro para que el texto se lea sobre la imagen */
+        url("../img/portada.png") center / cover no-repeat; /* imagen de fondo: centrada, cubre todo y no se repite */
+}
+
+/* Textura de grano muy sutil */
+#Inicio::before { /* elemento decorativo que se dibuja dentro de la portada */
+    content: ""; /* obligatorio para que el elemento exista (vacío) */
+    position: absolute; /* se ubica libremente sobre la portada */
+    inset: 0; /* lo estira para cubrir toda la portada */
+    pointer-events: none; /* no bloquea los clics */
+    opacity: .10; /* casi transparente, apenas se nota */
+    mix-blend-mode: overlay; /* mezcla el grano con los colores de abajo */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); /* imagen de ruido generada por código, simula grano de foto */
+}
+
+#Inicio::after {
+    content: none; /* desactiva este elemento decorativo (no se usa en este diseño) */
+}
+
+.portada { /* contenedor del contenido de la portada */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima del grano de fondo */
+    width: 100%; /* ocupa todo el ancho disponible */
+    max-width: 1240px; /* sin pasar de 1240px */
+    margin: 0 auto; /* lo centra en la pantalla */
+    padding: 0 24px; /* espacio a los costados */
+    display: grid; /* organiza el contenido en columnas */
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); /* dos columnas: la del texto un poco más ancha que la de la imagen */
+    align-items: center; /* centra ambas columnas verticalmente */
+    gap: 56px; /* espacio entre las dos columnas */
+}
+
+.texto { /* bloque con el título, el párrafo y los botones */
+    max-width: 660px; /* limita el ancho para que las líneas no sean larguísimas */
+    margin: 0; /* sin márgenes: queda pegado a la izquierda */
+    text-align: left; /* texto alineado a la izquierda */
+}
+
+/* Etiqueta sobre el título */
+.etiqueta {
+    display: inline-flex; /* se ajusta al tamaño de su contenido y alinea punto + texto */
+    align-items: center; /* centra el punto con el texto */
+    gap: 10px; /* espacio entre el punto y el texto */
+    margin-bottom: 26px; /* espacio debajo, antes del título */
+    padding: 9px 18px 9px 14px; /* relleno interno de la pastilla */
+    font-size: 13.5px; /* tamaño de letra */
+    font-weight: 600; /* letra semi-gruesa */
+    color: var(--texto); /* color del texto */
+    background: rgba(255, 255, 255, .07); /* fondo blanco casi transparente */
+    border: 1px solid rgba(255, 255, 255, .16); /* borde finito claro */
+    border-radius: 50px; /* forma de pastilla */
+    backdrop-filter: blur(10px); /* efecto vidrio: desenfoca lo de atrás */
+    -webkit-backdrop-filter: blur(10px); /* mismo efecto para Safari */
+}
+
+.etiqueta::before { /* el puntito de color a la izquierda del texto */
+    content: ""; /* elemento vacío (solo es un círculo) */
+    width: 8px; /* ancho del punto */
+    height: 8px; /* alto del punto */
+    border-radius: 50%; /* lo vuelve círculo */
+    background: var(--rosa); /* color rosa */
+    box-shadow: 0 0 0 4px rgba(255, 126, 182, .25), 0 0 14px var(--rosa); /* aro suave alrededor + resplandor rosa */
+}
+
+.texto h1 { /* título principal */
+    font-family: var(--fuente-titulo); /* tipografía de títulos */
+    font-size: clamp(2.7rem, 7.6vw, 5.4rem); /* tamaño que se adapta: mínimo 43px, máximo 86px, según el ancho de pantalla */
+    font-weight: 800; /* letra muy gruesa */
+    letter-spacing: -.035em; /* junta un poco las letras, estilo moderno */
+    line-height: .98; /* líneas muy pegadas entre sí */
+    margin-bottom: 28px; /* espacio debajo del título */
+    overflow-wrap: break-word; /* si una palabra no entra, la corta en vez de desbordar */
+}
+
+/* Frase destacada con degradé */
+.resalte {
+    background: var(--degradado-calido); /* fondo con degradé rosa → durazno... */
+    -webkit-background-clip: text; /* ...que se recorta con la forma de las letras (Safari/Chrome) */
+            background-clip: text; /* igual, versión estándar */
+    -webkit-text-fill-color: transparent; /* vuelve transparente el relleno de la letra para ver el degradé */
+            color: transparent; /* lo mismo, versión estándar */
+}
+
+.texto p { /* párrafo debajo del título */
+    max-width: 520px; /* ancho máximo para que se lea cómodo */
+    margin: 0; /* pegado a la izquierda */
+    font-size: clamp(1rem, 1.6vw, 1.15rem); /* tamaño que se adapta: de 16px a 18px */
+    font-weight: 400; /* grosor normal */
+    line-height: 1.7; /* espacio cómodo entre líneas */
+    color: var(--texto-suave); /* color de texto suave */
+}
+
+/* ---------- Botones ---------- */
+.botones { /* contenedor de los botones */
+    display: flex; /* pone los botones en fila */
+    justify-content: flex-start; /* los alinea a la izquierda */
+    flex-wrap: wrap; /* si no entran, pasan a la línea de abajo */
+    gap: 14px; /* espacio entre botones */
+    margin-top: 38px; /* espacio arriba, separándolos del párrafo */
+}
+
+.boton { /* botón principal */
+    display: inline-block; /* se comporta como bloque pero del tamaño de su contenido */
+    margin-top: 40px; /* margen superior (solo se usa si el botón está fuera de .botones) */
+    padding: 16px 34px; /* relleno: define el tamaño del botón */
+    font-family: var(--fuente-texto); /* tipografía */
+    font-size: 15.5px; /* tamaño de letra */
+    font-weight: 700; /* letra gruesa */
+    text-decoration: none; /* quita el subrayado del enlace */
+    text-align: center; /* texto centrado */
+    color: #fff; /* texto blanco */
+    background: var(--degradado); /* fondo con degradé azul → violeta → rosa */
+    border-radius: 50px; /* forma de pastilla */
+    box-shadow:
+        0 12px 34px rgba(138, 92, 246, .5), /* brillo violeta debajo del botón */
+        inset 0 1px 0 rgba(255, 255, 255, .3); /* línea de luz arriba, por dentro, da sensación de relieve */
+    outline: none; /* quita el borde de foco por defecto (se reemplaza más abajo) */
+    -webkit-tap-highlight-color: transparent; /* quita el destello gris al tocar en celular */
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; /* los cambios al pasar el mouse son animados */
+}
+
+.botones .boton {
+    margin-top: 0; /* anula el margen de arriba porque ya se separa con el gap */
+}
+
+@media (hover: hover) { /* solo en dispositivos con mouse */
+    .boton:hover { /* al pasar el mouse por el botón */
+        transform: translateY(-2px); /* sube 2px, como si se levantara */
+        filter: brightness(1.1); /* se ilumina un poco */
+        box-shadow:
+            0 16px 40px rgba(255, 126, 182, .45), /* el brillo cambia a rosa y se agranda */
+            inset 0 1px 0 rgba(255, 255, 255, .3); /* mantiene la línea de luz superior */
+    }
+}
+
+.boton:focus-visible { /* al llegar al botón con el teclado */
+    outline: 2px solid var(--celeste); /* borde celeste visible */
+    outline-offset: 3px; /* lo separa un poco del botón */
+}
+
+/* Botón secundario */
+.boton-secundario { /* botón alternativo, menos llamativo */
+    color: var(--texto); /* texto claro */
+    background: rgba(255, 255, 255, .07); /* fondo casi transparente (reemplaza el degradé) */
+    border: 1px solid rgba(255, 255, 255, .28); /* borde finito claro */
+    box-shadow: none; /* sin brillo */
+    backdrop-filter: blur(10px); /* efecto vidrio */
+    -webkit-backdrop-filter: blur(10px); /* efecto vidrio en Safari */
+}
+
+@media (hover: hover) {
+    .boton-secundario:hover { /* al pasar el mouse por el botón secundario */
+        filter: none; /* no se ilumina como el principal */
+        background: rgba(255, 255, 255, .15); /* el fondo se hace un poco más visible */
+        box-shadow: none; /* sigue sin brillo */
+    }
+}
+
+/* ---------- Ilustración ---------- */
+.ilustracion { /* contenedor de la imagen de la PC */
+    position: relative; /* permite ubicar el resplandor respecto a ella */
+    width: 100%; /* ocupa todo el ancho de su columna */
+    max-width: 520px; /* pero sin pasar de 520px */
+    margin: 0 auto; /* centrada horizontalmente */
+    justify-self: center; /* se centra dentro de su columna de la grilla */
+}
+
+.ilustracion::before { /* resplandor de color detrás de la PC */
+    content: ""; /* elemento decorativo vacío */
+    position: absolute; /* se ubica libremente detrás de la PC */
+    inset: 4% -6%; /* cubre toda la ilustración y sobresale un poco por los costados */
+    z-index: -1; /* lo manda detrás de la imagen */
+    background:
+        radial-gradient(closest-side at 35% 40%, rgba(61, 99, 255, .7), transparent), /* mancha azul */
+        radial-gradient(closest-side at 70% 65%, rgba(255, 126, 182, .55), transparent); /* mancha rosa */
+    filter: blur(46px); /* desenfoca mucho las manchas para que parezcan luz */
+}
+
+.pc { /* la imagen de la PC */
+    display: block; /* quita el espacio extra que dejan las imágenes por defecto */
+    width: 100%; /* ocupa todo el ancho de su contenedor */
+    height: auto; /* el alto se calcula solo para no deformarla */
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); /* sombra que sigue la forma real de la imagen */
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes aparecer { /* animación de entrada */
+    from { opacity: 0; transform: translateY(24px); } /* empieza invisible y 24px más abajo */
+    to   { opacity: 1; transform: translateY(0); } /* termina visible y en su lugar */
+}
+
+@keyframes flotar { /* animación de flotación de la PC */
+    0%, 100% { transform: translateY(0); } /* al inicio y al final, en su posición normal */
+    50%      { transform: translateY(-10px); } /* a la mitad, sube 10px */
+}
+
+.etiqueta,
+.texto h1,
+.texto p,
+.botones,
+.ilustracion {
+    opacity: 0; /* arrancan invisibles hasta que corre la animación */
+    animation: aparecer .8s cubic-bezier(.2, .7, .2, 1) forwards; /* usa "aparecer", dura 0,8 s, frena suave y se queda en el estado final */
+}
+
+.etiqueta     { animation-delay: .05s; } /* la etiqueta aparece primero */
+.texto h1     { animation-delay: .15s; } /* después el título */
+.texto p      { animation-delay: .3s; } /* después el párrafo */
+.botones      { animation-delay: .45s; } /* después los botones */
+.ilustracion  { animation-delay: .6s; } /* al final la ilustración */
+
+.pc {
+    animation: flotar 6s ease-in-out 1.5s infinite; /* flota durante 6 s, empieza a los 1,5 s y se repite siempre */
+}
+
+/* =========================================================
+   RESPONSIVE: portada y header (de pantallas grandes a chicas)
+   ========================================================= */
+
+@media (min-width: 1600px) { /* pantallas de 1600px o más */
+    header { max-width: 1400px; } /* el header se ensancha */
+    .portada { max-width: 1400px; } /* el contenido se ensancha */
+    .texto { max-width: 740px; } /* el texto puede ser más ancho */
+    .ilustracion { max-width: 600px; } /* la PC se agranda */
+}
+
+@media (max-width: 1024px) { /* notebooks / tablets horizontales */
+    header { padding: 0 8px 0 20px; } /* menos relleno interno */
+    header nav a { padding: 10px 12px; } /* enlaces más compactos */
+    header nav a:last-child { padding: 10px 18px; } /* el botón del menú también se compacta */
+    #Inicio { padding: 130px 20px 70px; } /* menos espacio arriba y abajo */
+
+    .portada { /* una sola columna centrada */
+        grid-template-columns: 1fr; /* pasa de dos columnas a una */
+        gap: 52px; /* espacio entre el texto y la imagen */
+        padding: 0 12px; /* menos espacio a los costados */
+    }
+
+    .texto { max-width: 720px; margin: 0 auto; text-align: center; } /* ancho máximo, centrado, texto centrado */
+    .texto p { margin: 0 auto; } /* centra el párrafo */
+    .botones { justify-content: center; } /* centra los botones */
+    .ilustracion { max-width: 460px; } /* imagen un poco más chica */
+}
+
+@media (max-width: 768px) { /* tablets verticales */
+    header { top: 14px; width: calc(100% - 28px); padding: 0 8px 0 18px; } /* más cerca del borde, más ancho, menos relleno */
+    header.scrolled { top: 8px; } /* al bajar, se acerca aún más al borde */
+    header img { height: 40px; } /* logo más chico */
+    header.scrolled img { height: 34px; } /* logo más chico al bajar */
+    header nav a { font-size: 13.5px; padding: 10px 9px; } /* letra y relleno más chicos */
+    header nav a:last-child { margin-left: 4px; padding: 10px 16px; } /* botón del menú más compacto */
+    #Inicio { padding: 135px 16px 60px; scroll-margin-top: 90px; } /* 135px arriba para que el header no tape; frena 90px antes */
+    .etiqueta { font-size: 12.5px; margin-bottom: 22px; } /* etiqueta más chica */
+    .texto h1 { margin-bottom: 22px; } /* menos espacio debajo del título */
+    .botones { margin-top: 30px; } /* menos espacio arriba de los botones */
+    .portada { gap: 44px; } /* menos espacio entre texto e imagen */
+    .ilustracion { max-width: 400px; } /* imagen más chica */
+}
+
+@media (max-width: 600px) { /* celulares */
+    header { top: 10px; width: calc(100% - 20px); padding: 0 6px 0 14px; border-radius: 40px; } /* casi pegado al borde, relleno mínimo, esquinas menos redondeadas */
+    header.scrolled { top: 6px; } /* al bajar, queda aún más pegado */
+    header img { height: 34px; margin: 7px 0; } /* logo chico */
+    header.scrolled img { height: 30px; } /* logo aún más chico al bajar */
+    header nav { gap: 0; } /* sin espacio entre enlaces para que entren */
+    header nav a { font-size: 12px; padding: 9px 6px; } /* letra chica y relleno mínimo */
+    header nav a:last-child { margin-left: 2px; padding: 9px 13px; } /* botón del menú compacto */
+    #Inicio { padding: 140px 12px 50px; scroll-margin-top: 80px; } /* 140px arriba para dejar espacio al menú */
+    .portada { padding: 0 6px; gap: 38px; } /* poco espacio a los costados */
+    .etiqueta { font-size: 12px; padding: 8px 14px 8px 12px; } /* etiqueta compacta */
+
+    .botones { /* botones apilados */
+        flex-direction: column; /* uno debajo del otro */
+        align-items: stretch; /* cada botón ocupa todo el ancho */
+        gap: 12px; /* espacio entre botones */
+        margin-top: 28px; /* espacio arriba de los botones */
+    }
+
+    .boton { width: 100%; padding: 15px 24px; font-size: 15px; } /* botón a todo el ancho */
+    .ilustracion { max-width: 320px; } /* imagen más chica */
+}
+
+@media (max-width: 400px) { /* celulares chicos */
+    header { padding: 0 5px 0 10px; } /* relleno mínimo */
+    header img { height: 28px; } /* logo muy chico */
+    header.scrolled img { height: 26px; } /* logo aún más chico al bajar */
+    header nav a { font-size: 11px; padding: 9px 4px; } /* letra muy chica para que entren los enlaces */
+    header nav a:last-child { padding: 8px 10px; } /* botón del menú compacto */
+    .texto p { font-size: .95rem; } /* párrafo un poco más chico */
+    .ilustracion { max-width: 270px; } /* imagen aún más chica */
+}
+
+@media (max-height: 500px) and (orientation: landscape) { /* celular girado de costado */
+    #Inicio { min-height: auto; padding: 100px 20px 50px; } /* la portada ya no fuerza ocupar toda la altura */
+    .ilustracion { max-width: 260px; } /* imagen chica para que no ocupe toda la pantalla */
+}
+
+@media (prefers-reduced-motion: reduce) { /* si la persona pidió reducir movimiento en su dispositivo */
+    html { scroll-behavior: auto; } /* el scroll vuelve a ser instantáneo */
+
+    .etiqueta,
+    .texto h1,
+    .texto p,
+    .botones,
+    .ilustracion {
+        opacity: 1; /* se muestran de entrada, sin esperar */
+        animation: none; /* sin animación de aparición */
+    }
+
+    .pc { animation: none; } /* la PC deja de flotar */
+
+    .boton,
+    header nav a,
+    header,
+    header img {
+        transition: none; /* los cambios de estilo son instantáneos */
+    }
+}
+
+/* =========================================================
+   PIXMAR · Sección Servicios
+   ========================================================= */
+
+#Servicios { /* la sección completa */
+    position: relative; /* permite ubicar el resplandor de fondo respecto a ella */
+    overflow: hidden; /* recorta el resplandor para que no genere scroll horizontal */
+    padding: 100px 24px 120px; /* relleno: 100px arriba, 24px a los lados, 120px abajo */
+    scroll-margin-top: 90px; /* al ir desde el menú frena 90px antes, así el header no tapa el título */
+    background:
+        radial-gradient(45% 40% at 12% 30%, rgba(61, 99, 255, .22), transparent 70%), /* mancha de luz azul a la izquierda */
+        radial-gradient(45% 40% at 90% 80%, rgba(255, 126, 182, .16), transparent 70%), /* mancha de luz rosa abajo a la derecha */
+        var(--fondo); /* color de fondo general de la página */
+}
+
+/* Separador entre la portada y los servicios */
+#Servicios::before { /* línea decorativa en el borde superior de la sección */
+    content: ""; /* elemento decorativo vacío */
+    position: absolute; /* se ubica libremente dentro de la sección */
+    top: 0; /* pegada al borde superior */
+    left: 50%; /* la ubica en la mitad de la pantalla... */
+    transform: translateX(-50%); /* ...y la corre la mitad de su ancho para quedar centrada */
+    width: min(720px, 80%); /* largo: 720px como máximo, o 80% en pantallas chicas */
+    height: 1px; /* línea finita */
+    background: linear-gradient(90deg, transparent, var(--azul), var(--violeta), var(--rosa), transparent); /* degradé que se desvanece en las puntas */
+    box-shadow: 0 0 18px 1px rgba(138, 92, 246, .55); /* resplandor violeta alrededor de la línea */
+}
+
+#Servicios h2 { /* "Nuestros servicios" */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima del resplandor de fondo */
+    max-width: 1240px; /* mismo ancho máximo que la portada */
+    margin: 0 auto 56px; /* centrado, con 56px de espacio antes de las tarjetas */
+    padding: 0 24px; /* alinea con el contenido de las tarjetas */
+    font-family: var(--fuente-titulo); /* tipografía de títulos */
+    font-size: clamp(2.1rem, 5vw, 3.6rem); /* tamaño que se adapta: de 34px a 58px */
+    font-weight: 800; /* letra muy gruesa */
+    letter-spacing: -.03em; /* junta un poco las letras */
+    line-height: 1.05; /* líneas pegadas entre sí */
+    color: var(--texto); /* blanco azulado */
+    text-align: center; /* título centrado */
+    overflow-wrap: break-word; /* si una palabra no entra, la corta */
+}
+
+.tarjetas { /* contenedor de las tarjetas */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima del resplandor de fondo */
+    display: grid; /* organiza las tarjetas en columnas */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* tres columnas del mismo ancho */
+    gap: 24px; /* espacio entre tarjetas */
+    width: 100%; /* ocupa todo el ancho disponible */
+    max-width: 1240px; /* sin pasar de 1240px */
+    margin: 0 auto; /* lo centra en la pantalla */
+    padding: 0 24px; /* espacio a los costados */
+}
+
+.tarjeta { /* cada servicio */
+    position: relative; /* permite ubicar el resplandor interno respecto a ella */
+    overflow: hidden; /* recorta el resplandor a la forma redondeada */
+    display: flex; /* ordena título y texto */
+    flex-direction: column; /* uno debajo del otro */
+    padding: 40px 32px 36px; /* relleno interno de la tarjeta */
+    background: rgba(255, 255, 255, .05); /* fondo blanco casi transparente (efecto vidrio) */
+    border: 1px solid rgba(255, 255, 255, .14); /* borde finito claro */
+    border-radius: 28px; /* esquinas redondeadas */
+    backdrop-filter: blur(14px); /* desenfoca lo que hay detrás */
+    -webkit-backdrop-filter: blur(14px); /* mismo efecto para Safari */
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, .3), /* sombra grande y suave debajo */
+        inset 0 1px 0 rgba(255, 255, 255, .1); /* línea de luz arriba, por dentro */
+    transition: transform .25s ease, border-color .25s ease, background-color .25s ease; /* los cambios al pasar el mouse son animados */
+}
+
+.tarjeta::before { /* resplandor de color en la esquina de cada tarjeta */
+    content: ""; /* elemento decorativo vacío */
+    position: absolute; /* se ubica libremente dentro de la tarjeta */
+    top: -70px; /* lo sube para que sobresalga por arriba */
+    right: -70px; /* lo corre para que sobresalga por la derecha */
+    width: 190px; /* ancho de la mancha */
+    height: 190px; /* alto de la mancha */
+    border-radius: 50%; /* la vuelve círculo */
+    background: radial-gradient(closest-side, rgba(138, 92, 246, .5), transparent); /* mancha violeta que se desvanece */
+    filter: blur(8px); /* la suaviza un poco más */
+    pointer-events: none; /* no bloquea los clics */
+}
+
+.tarjeta:nth-child(1)::before { background: radial-gradient(closest-side, rgba(61, 99, 255, .55), transparent); } /* primera tarjeta: luz azul */
+.tarjeta:nth-child(2)::before { background: radial-gradient(closest-side, rgba(138, 92, 246, .55), transparent); } /* segunda tarjeta: luz violeta */
+.tarjeta:nth-child(3)::before { background: radial-gradient(closest-side, rgba(255, 126, 182, .5), transparent); } /* tercera tarjeta: luz rosa */
+
+.tarjeta h3::before { /* barrita de degradé sobre el título */
+    content: ""; /* elemento decorativo vacío */
+    display: block; /* se ubica arriba del texto del título */
+    width: 44px; /* largo de la barrita */
+    height: 4px; /* grosor de la barrita */
+    margin-bottom: 22px; /* espacio entre la barrita y el título */
+    border-radius: 4px; /* puntas redondeadas */
+    background: var(--degradado); /* degradé azul → violeta → rosa */
+}
+
+.tarjeta h3 { /* nombre del servicio */
+    position: relative; /* queda por encima del resplandor */
+    margin-bottom: 14px; /* espacio debajo, antes del párrafo */
+    font-family: var(--fuente-titulo); /* tipografía de títulos */
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem); /* tamaño que se adapta: de 22px a 26px */
+    font-weight: 700; /* letra gruesa */
+    letter-spacing: -.02em; /* junta un poco las letras */
+    line-height: 1.15; /* líneas pegadas entre sí */
+    color: var(--texto); /* blanco azulado */
+}
+
+.tarjeta p { /* descripción del servicio */
+    position: relative; /* queda por encima del resplandor */
+    font-size: 1rem; /* 16px */
+    font-weight: 400; /* grosor normal */
+    line-height: 1.7; /* espacio cómodo entre líneas */
+    color: var(--texto-suave); /* texto secundario, un poco transparente */
+}
+
+@media (hover: hover) { /* solo en dispositivos con mouse */
+    .tarjeta:hover { /* al pasar el mouse por una tarjeta */
+        transform: translateY(-6px); /* sube 6px, como si se levantara */
+        background: rgba(255, 255, 255, .08); /* el vidrio se hace un poco más visible */
+        border-color: rgba(255, 255, 255, .28); /* el borde se aclara */
+    }
+}
+
+@media (max-width: 1024px) { /* notebooks / tablets horizontales */
+    #Servicios { padding: 80px 20px 100px; } /* menos espacio arriba y abajo */
+    .tarjetas { gap: 18px; padding: 0 12px; } /* tarjetas más juntas y menos espacio a los costados */
+    .tarjeta { padding: 34px 24px 30px; } /* relleno más compacto */
+}
+
+@media (max-width: 768px) { /* tablets verticales */
+    #Servicios { padding: 70px 16px 80px; scroll-margin-top: 70px; } /* relleno de la sección y frena 70px antes */
+    #Servicios h2 { margin-bottom: 40px; } /* menos espacio antes de las tarjetas */
+    .tarjetas { grid-template-columns: 1fr; max-width: 520px; } /* pasa a una sola columna, sin tarjetas larguísimas */
+}
+
+@media (max-width: 600px) { /* celulares */
+    #Servicios { padding: 60px 12px 70px; } /* relleno de la sección */
+    #Servicios h2 { padding: 0 6px; } /* alinea con las tarjetas */
+    .tarjetas { padding: 0 6px; } /* poco espacio a los costados */
+    .tarjeta { padding: 30px 22px 28px; border-radius: 24px; } /* relleno compacto y esquinas menos redondeadas */
+}
+
+@media (prefers-reduced-motion: reduce) { /* si la persona pidió reducir movimiento */
+    .tarjeta { transition: none; } /* los cambios de estilo son instantáneos */
+    .tarjeta:hover { transform: none; } /* la tarjeta no se levanta */
+}
+
+/* =========================================================
+   PIXMAR · Sección Nosotros
+   ========================================================= */
+
+#Nosotros { /* la sección completa */
+    position: relative; /* permite ubicar el separador y el resplandor respecto a ella */
+    overflow: hidden; /* recorta el resplandor para que no genere scroll horizontal */
+    padding: 100px 24px 120px; /* relleno: 100px arriba, 24px a los lados, 120px abajo */
+    scroll-margin-top: 90px; /* al ir desde el menú frena 90px antes */
+    background:
+        radial-gradient(45% 45% at 88% 25%, rgba(138, 92, 246, .22), transparent 70%), /* mancha de luz violeta arriba a la derecha */
+        radial-gradient(45% 40% at 8% 85%, rgba(61, 99, 255, .2), transparent 70%), /* mancha de luz azul abajo a la izquierda */
+        var(--fondo); /* color de fondo general de la página */
+}
+
+#Nosotros::before { /* separador igual al de Servicios */
+    content: ""; /* elemento decorativo vacío */
+    position: absolute; /* se ubica libremente dentro de la sección */
+    top: 0; /* pegada al borde superior */
+    left: 50%; /* la ubica en la mitad de la pantalla... */
+    transform: translateX(-50%); /* ...y la corre la mitad de su ancho para quedar centrada */
+    width: min(720px, 80%); /* largo: 720px como máximo, o 80% en pantallas chicas */
+    height: 1px; /* línea finita */
+    background: linear-gradient(90deg, transparent, var(--azul), var(--violeta), var(--rosa), transparent); /* degradé que se desvanece en las puntas */
+    box-shadow: 0 0 18px 1px rgba(138, 92, 246, .55); /* resplandor violeta */
+}
+
+.presentacion { /* el artículo que contiene imagen, título y texto */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima del resplandor de fondo */
+    display: grid; /* organiza imagen y texto en columnas */
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); /* dos columnas: la del texto un poco más ancha */
+    grid-template-areas:
+        "imagen titulo"
+        "imagen texto"; /* la imagen ocupa las dos filas de la izquierda */
+    column-gap: 56px; /* espacio entre imagen y texto */
+    row-gap: 22px; /* espacio entre título y párrafo */
+    align-items: center; /* centra todo verticalmente */
+    width: 100%; /* ocupa todo el ancho disponible */
+    max-width: 1240px; /* mismo ancho máximo que la portada */
+    margin: 0 auto; /* lo centra en la pantalla */
+    padding: 48px; /* relleno interno de la tarjeta */
+    background: rgba(255, 255, 255, .05); /* fondo blanco casi transparente (efecto vidrio) */
+    border: 1px solid rgba(255, 255, 255, .14); /* borde finito claro */
+    border-radius: 32px; /* esquinas redondeadas */
+    backdrop-filter: blur(14px); /* desenfoca lo que hay detrás */
+    -webkit-backdrop-filter: blur(14px); /* mismo efecto para Safari */
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, .3), /* sombra grande y suave debajo */
+        inset 0 1px 0 rgba(255, 255, 255, .1); /* línea de luz arriba, por dentro */
+}
+
+.presentacion img { /* foto de la oficina */
+    grid-area: imagen; /* la ubica en la columna izquierda */
+    display: block; /* quita el espacio extra que dejan las imágenes */
+    width: 100%; /* ocupa todo el ancho de su columna */
+    height: auto; /* el alto se calcula solo para no deformarla */
+    border-radius: 24px; /* esquinas redondeadas */
+    border: 1px solid rgba(255, 255, 255, .18); /* borde finito claro */
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, .45), /* sombra profunda debajo */
+        0 0 60px rgba(138, 92, 246, .3); /* resplandor violeta alrededor */
+}
+
+.presentacion h2 { /* "Detrás de cada gran negocio..." */
+    grid-area: titulo; /* lo ubica arriba a la derecha */
+    align-self: end; /* lo pega hacia abajo de su fila, cerca del párrafo */
+    font-family: var(--fuente-titulo); /* tipografía de títulos */
+    font-size: clamp(1.7rem, 3.6vw, 2.8rem); /* tamaño que se adapta: de 27px a 45px */
+    font-weight: 800; /* letra muy gruesa */
+    letter-spacing: -.03em; /* junta un poco las letras */
+    line-height: 1.08; /* líneas pegadas entre sí */
+    color: var(--texto); /* blanco azulado */
+    text-wrap: balance; /* reparte las palabras parejo entre líneas */
+    overflow-wrap: break-word; /* si una palabra no entra, la corta */
+}
+
+.presentacion h2::before { /* barrita de degradé sobre el título */
+    content: ""; /* elemento decorativo vacío */
+    display: block; /* se ubica arriba del texto del título */
+    width: 44px; /* largo de la barrita */
+    height: 4px; /* grosor de la barrita */
+    margin-bottom: 22px; /* espacio entre la barrita y el título */
+    border-radius: 4px; /* puntas redondeadas */
+    background: var(--degradado); /* degradé azul → violeta → rosa */
+}
+
+.presentacion p { /* descripción de la agencia */
+    grid-area: texto; /* lo ubica abajo a la derecha */
+    align-self: start; /* lo pega hacia arriba de su fila, cerca del título */
+    max-width: 58ch; /* limita el ancho (unas 58 letras por línea) */
+    font-size: clamp(1rem, 1.5vw, 1.1rem); /* tamaño que se adapta: de 16px a 17,6px */
+    font-weight: 400; /* grosor normal */
+    line-height: 1.75; /* espacio cómodo entre líneas */
+    color: var(--texto-suave); /* texto secundario, un poco transparente */
+}
+
+@media (max-width: 1024px) { /* notebooks / tablets horizontales */
+    #Nosotros { padding: 80px 20px 100px; } /* menos espacio arriba y abajo */
+    .presentacion { column-gap: 36px; padding: 36px; } /* columnas más juntas y relleno más compacto */
+}
+
+@media (max-width: 768px) { /* tablets verticales */
+    #Nosotros { padding: 70px 16px 80px; scroll-margin-top: 70px; } /* relleno de la sección y frena 70px antes */
+
+    .presentacion { /* una columna: imagen, título, texto */
+        grid-template-columns: 1fr; /* pasa de dos columnas a una */
+        grid-template-areas:
+            "imagen"
+            "titulo"
+            "texto"; /* imagen arriba, después título y párrafo */
+        row-gap: 20px; /* espacio entre los elementos */
+        max-width: 560px; /* para que la tarjeta no quede larguísima */
+        padding: 28px; /* relleno de la tarjeta */
+        border-radius: 28px; /* esquinas un poco menos redondeadas */
+    }
+
+    .presentacion h2 { align-self: auto; margin-top: 12px; } /* alineación normal y espacio extra debajo de la imagen */
+    .presentacion p { max-width: none; } /* el párrafo usa todo el ancho de la tarjeta */
+}
+
+@media (max-width: 600px) { /* celulares */
+    #Nosotros { padding: 60px 12px 70px; } /* relleno de la sección */
+    .presentacion { padding: 22px; border-radius: 24px; } /* relleno compacto y esquinas redondeadas */
+    .presentacion img { border-radius: 18px; } /* esquinas de la imagen acordes a la tarjeta */
+}
+
+/* ---------- Animación de Nosotros (funciona junto con nosotros.js) ---------- */
+@keyframes entrar-izquierda { /* la imagen entra desde la izquierda */
+    from { opacity: 0; transform: translateX(-48px) scale(.96); } /* empieza invisible, corrida a la izquierda y un poco más chica */
+    to   { opacity: 1; transform: translateX(0) scale(1); } /* termina visible, en su lugar y a tamaño normal */
+}
+
+@keyframes entrar-derecha { /* el texto entra desde la derecha */
+    from { opacity: 0; transform: translateX(40px); } /* empieza invisible y corrido a la derecha */
+    to   { opacity: 1; transform: translateX(0); } /* termina visible y en su lugar */
+}
+
+@keyframes crecer-barra { /* la barrita de degradé se dibuja de izquierda a derecha */
+    from { transform: scaleX(0); } /* empieza con ancho cero */
+    to   { transform: scaleX(1); } /* termina con su ancho completo */
+}
+
+@media (prefers-reduced-motion: no-preference) { /* solo si la persona NO pidió reducir movimiento */
+
+    .js .presentacion img,
+    .js .presentacion h2,
+    .js .presentacion p {
+        opacity: 0; /* arrancan invisibles (solo si el JS funciona, así nunca se pierde contenido) */
+    }
+
+    .js .presentacion h2::before {
+        transform: scaleX(0); /* la barrita arranca sin ancho */
+        transform-origin: left center; /* crece desde el borde izquierdo */
+    }
+
+    .js .presentacion.visible img { /* cuando el JS agrega "visible" */
+        animation: entrar-izquierda .9s cubic-bezier(.2, .7, .2, 1) forwards; /* dura 0,9 s, frena suave y se queda en el estado final */
+    }
+
+    .js .presentacion.visible h2 {
+        animation: entrar-derecha .8s cubic-bezier(.2, .7, .2, 1) .2s forwards; /* empieza a los 0,2 s */
+    }
+
+    .js .presentacion.visible h2::before {
+        animation: crecer-barra .7s cubic-bezier(.2, .7, .2, 1) .6s forwards; /* se dibuja a los 0,6 s */
+    }
+
+    .js .presentacion.visible p {
+        animation: entrar-derecha .8s cubic-bezier(.2, .7, .2, 1) .4s forwards; /* el último en aparecer, a los 0,4 s */
+    }
+}
+
+/* =========================================================
+   PIXMAR · Footer (estilo vidrio y degradé)
+   ========================================================= */
+
+.footer { /* el pie de página completo */
+    --footer-texto: var(--texto-suave); /* color de los links */
+    --footer-titulo: var(--texto); /* color de los títulos de columna */
+    --footer-acento: var(--rosa); /* color al pasar el mouse */
+
+    position: relative; /* permite ubicar la línea decorativa respecto a él */
+    overflow: hidden; /* recorta los resplandores */
+    padding: 72px 24px 24px; /* relleno: 72px arriba, 24px a los lados y abajo */
+    scroll-margin-top: 90px; /* el header no tapa el footer al ir a "Contacto" */
+    color: var(--footer-texto); /* color de texto por defecto */
+    background:
+        radial-gradient(45% 60% at 10% 0%, rgba(61, 99, 255, .18), transparent 70%), /* luz azul arriba a la izquierda */
+        radial-gradient(45% 60% at 92% 100%, rgba(255, 126, 182, .14), transparent 70%), /* luz rosa abajo a la derecha */
+        var(--fondo); /* color de fondo general de la página */
+}
+
+.footer::before { /* misma línea de degradé que Servicios y Nosotros */
+    content: ""; /* elemento decorativo vacío */
+    position: absolute; /* se ubica libremente dentro del footer */
+    top: 0; /* pegada al borde superior */
+    left: 50%; /* en la mitad de la pantalla... */
+    transform: translateX(-50%); /* ...corrida la mitad de su ancho para quedar centrada */
+    width: min(720px, 80%); /* largo: 720px como máximo, o 80% en pantallas chicas */
+    height: 1px; /* línea finita */
+    background: linear-gradient(90deg, transparent, var(--azul), var(--violeta), var(--rosa), transparent); /* degradé que se desvanece en las puntas */
+    box-shadow: 0 0 18px 1px rgba(138, 92, 246, .55); /* resplandor violeta */
+}
+
+.footer-contenido { /* contenedor de las cuatro columnas */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima de los resplandores */
+    max-width: 1240px; /* mismo ancho máximo que el resto de la página */
+    margin: 0 auto; /* lo centra en la pantalla */
+    display: grid; /* organiza el contenido en columnas */
+    grid-template-columns: 1.5fr 1fr 1fr 1fr; /* marca más ancha + tres columnas iguales */
+    gap: 40px; /* espacio entre columnas */
+}
+
+.footer-marca img { /* logo del footer */
+    display: block; /* quita el espacio extra que dejan las imágenes */
+    height: 46px; /* mismo alto que el logo del header */
+    width: auto; /* el ancho se calcula solo para no deformarlo */
+    margin-bottom: 18px; /* espacio debajo, antes de la frase */
+}
+
+.footer-marca p { /* frase debajo del logo */
+    max-width: 300px; /* ancho máximo para que se lea cómodo */
+    font-size: .95rem; /* un poco más chico que el texto normal */
+    line-height: 1.65; /* espacio cómodo entre líneas */
+}
+
+.footer-columna { /* cada columna de links */
+    display: flex; /* ordena título y links */
+    flex-direction: column; /* uno debajo del otro */
+    align-items: flex-start; /* links alineados a la izquierda */
+    gap: 12px; /* espacio entre links */
+}
+
+.footer-columna h4 { /* título de cada columna */
+    margin-bottom: 6px; /* espacio extra debajo */
+    font-family: var(--fuente-titulo); /* tipografía de títulos */
+    font-size: 1.05rem; /* tamaño de letra */
+    font-weight: 700; /* letra gruesa */
+    letter-spacing: -.01em; /* junta un poco las letras */
+    color: var(--footer-titulo); /* blanco azulado */
+}
+
+.footer-columna h4::after { /* barrita de degradé debajo del título */
+    content: ""; /* elemento decorativo vacío */
+    display: block; /* se ubica debajo del texto */
+    width: 28px; /* largo de la barrita */
+    height: 3px; /* grosor de la barrita */
+    margin-top: 10px; /* espacio entre el título y la barrita */
+    border-radius: 3px; /* puntas redondeadas */
+    background: var(--degradado); /* degradé azul → violeta → rosa */
+}
+
+.footer a { /* todos los links del footer */
+    font-size: .95rem; /* tamaño de letra */
+    text-decoration: none; /* quita el subrayado */
+    color: var(--footer-texto); /* color de texto suave */
+    transition: color .2s ease; /* el cambio de color es animado */
+}
+
+.footer a:hover,
+.footer a:focus-visible { /* al pasar el mouse o llegar con el teclado */
+    color: var(--footer-acento); /* el link se pone rosa */
+}
+
+.footer a:focus-visible { /* solo con el teclado */
+    outline: 2px solid var(--celeste); /* borde celeste visible */
+    outline-offset: 3px; /* lo separa un poco del link */
+    border-radius: 6px; /* esquinas redondeadas del borde */
+}
+
+.footer-redes { /* contenedor de Instagram, LinkedIn y WhatsApp */
+    display: flex; /* pone los links en fila */
+    flex-wrap: wrap; /* si no entran, pasan a la línea de abajo */
+    gap: 10px; /* espacio entre pastillas */
+    margin-top: 6px; /* espacio arriba, separándolas del mail */
+}
+
+.footer-redes a { /* cada red como pastilla de vidrio */
+    padding: 8px 16px; /* relleno: define el tamaño de la pastilla */
+    font-size: .88rem; /* letra un poco más chica */
+    font-weight: 600; /* letra semi-gruesa */
+    color: var(--texto); /* texto claro */
+    background: rgba(255, 255, 255, .06); /* fondo casi transparente */
+    border: 1px solid rgba(255, 255, 255, .16); /* borde finito claro */
+    border-radius: 50px; /* forma de pastilla */
+    backdrop-filter: blur(10px); /* efecto vidrio */
+    -webkit-backdrop-filter: blur(10px); /* efecto vidrio en Safari */
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease; /* los cambios al pasar el mouse son animados */
+}
+
+.footer-redes a:hover { /* al pasar el mouse por una red */
+    background: rgba(255, 255, 255, .13); /* el fondo se hace más visible */
+    border-color: rgba(255, 126, 182, .55); /* el borde se vuelve rosado */
+}
+
+.footer-base { /* franja del copyright */
+    position: relative; /* necesario para que z-index funcione */
+    z-index: 1; /* queda por encima de los resplandores */
+    max-width: 1240px; /* mismo ancho máximo que el contenido */
+    margin: 48px auto 0; /* 48px de espacio arriba, centrada */
+    padding-top: 22px; /* espacio entre la línea y el texto */
+    border-top: 1px solid rgba(255, 255, 255, .12); /* línea finita que separa */
+    text-align: center; /* texto centrado */
+    font-size: .85rem; /* letra chica */
+}
+
+@media (max-width: 900px) { /* tablets */
+    .footer-contenido { grid-template-columns: 1fr 1fr; } /* dos columnas */
+    .footer-marca { grid-column: 1 / -1; } /* la marca ocupa todo el ancho */
+}
+
+@media (max-width: 560px) { /* celulares */
+    .footer { padding: 56px 16px 20px; } /* relleno más compacto */
+
+    .footer-contenido {
+        grid-template-columns: 1fr; /* una sola columna */
+        text-align: center; /* texto centrado */
+    }
+
+    .footer-marca img { margin-left: auto; margin-right: auto; } /* centra el logo */
+    .footer-marca p { margin: 0 auto; } /* centra la frase */
+    .footer-columna { align-items: center; } /* centra los links */
+    .footer-columna h4::after { margin-left: auto; margin-right: auto; } /* centra la barrita del título */
+    .footer-redes { justify-content: center; } /* centra las pastillas de redes */
+}
+
+@media (prefers-reduced-motion: reduce) { /* si la persona pidió reducir movimiento */
+    .footer a,
+    .footer-redes a { transition: none; } /* los cambios de color son instantáneos */
+}
